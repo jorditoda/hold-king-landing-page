@@ -1,0 +1,197 @@
+---
+import Layout from "Layout.astro";
+import SiteFooter from "@components/SiteFooter.astro";
+import SiteHeader from "@components/SiteHeader.astro";
+import { home, type Locale } from "i18n/home";
+import config from "utils/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = home[lang];
+const playLink = config.googlePlayLink;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "Hold King",
+  description: t.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  image: new URL("/img/icon-512.png", Astro.site).href,
+  applicationCategory: "GameApplication",
+  operatingSystem: "Android",
+  installUrl:
+    "https://play.google.com/store/apps/details?id=com.yapplic.hold_king",
+  inLanguage: lang,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  author: { "@type": "Organization", name: "Yapplic" },
+};
+---
+
+<Layout title={t.title} description={t.description} lang={lang} localized>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(structuredData)}
+  />
+  <a class="skip" href="#content">{t.skip}</a>
+  <SiteHeader lang={lang} showLanguages />
+  <main id="content">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>{t.headline}</h1>
+        <p class="lead">{t.lead}</p>
+        <a class="button" href={playLink}>{t.download}</a>
+        <p class="platform">{t.platform}</p>
+      </div>
+      <div class="hero-game">
+        <button
+          type="button"
+          class="circle"
+          id="circle"
+          aria-label={t.circleLabel}
+          data-taunts={JSON.stringify(t.taunts)}
+          data-result={t.result}
+          data-cta={t.resultCta}
+        >
+          <span id="time">0.00</span>
+        </button>
+        <p class="feedback">
+          <span id="feedback">{t.circleHint}</span>
+          <span id="result" role="status"></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>{t.howTitle}</h2>
+      <ol>
+        {
+          t.steps.map((step, i) => (
+            <li>
+              <span class:list={["dot", { held: i === 1 }]} aria-hidden="true">
+                {["0.00", "31.62", "47.00"][i]}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="ranking">
+      <div>
+        <h2>{t.rankingTitle}</h2>
+        {t.rankingText.map((p) => <p>{p}</p>)}
+        <h3>{t.friendsTitle}</h3>
+        <p>{t.friendsText}</p>
+      </div>
+      <figure>
+        <img
+          src="/img/ranking.webp"
+          width="724"
+          height="852"
+          loading="lazy"
+          alt={t.rankingAlt}
+        />
+        <figcaption>{t.rankingCaption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="faq">
+      <h2>{t.faqTitle}</h2>
+      <div>
+        {
+          t.faq.map(({ q, a }) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>{t.closingTitle}</h2>
+      <a class="button" href={playLink}>{t.download}</a>
+      <p class="platform">{t.platform}</p>
+    </section>
+  </main>
+  <SiteFooter lang={lang} />
+</Layout>
+
+<script>
+  // Same rules as the app: the clock runs while the circle is held, and
+  // lifting the finger or sliding it more than a few pixels ends the attempt.
+  const SLIDE_LIMIT = 18;
+  const circle = document.querySelector<HTMLButtonElement>("#circle")!;
+  const time = document.querySelector<HTMLElement>("#time")!;
+  const feedback = document.querySelector<HTMLElement>("#feedback")!;
+  const result = document.querySelector<HTMLElement>("#result")!;
+  const taunts: [number, string][] = JSON.parse(circle.dataset.taunts!);
+
+  let startedAt = 0;
+  let frame = 0;
+  let origin = { x: 0, y: 0 };
+
+  const elapsed = () => (performance.now() - startedAt) / 1000;
+
+  function tick() {
+    const seconds = elapsed();
+    time.textContent = seconds.toFixed(2);
+    const taunt = taunts.filter(([at]) => seconds >= at).pop();
+    feedback.textContent = taunt ? taunt[1] : "";
+    frame = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (startedAt) return;
+    startedAt = performance.now();
+    result.textContent = "";
+    document.documentElement.classList.add("holding");
+    tick();
+  }
+
+  function stop() {
+    if (!startedAt) return;
+    const seconds = elapsed().toFixed(2);
+    startedAt = 0;
+    cancelAnimationFrame(frame);
+    document.documentElement.classList.remove("holding");
+    time.textContent = seconds;
+    feedback.textContent = "";
+    const message = circle.dataset.result!.replace("{t}", seconds);
+    result.textContent = `${message} ${circle.dataset.cta}`;
+  }
+
+  circle.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    origin = { x: event.clientX, y: event.clientY };
+    circle.setPointerCapture(event.pointerId);
+    start();
+  });
+  circle.addEventListener("pointermove", (event) => {
+    if (!event.isPrimary) return;
+    const slid = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
+    if (slid > SLIDE_LIMIT) stop();
+  });
+  circle.addEventListener("pointerup", stop);
+  circle.addEventListener("pointercancel", stop);
+  circle.addEventListener("contextmenu", (event) => event.preventDefault());
+
+  circle.addEventListener("keydown", (event) => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    if (!event.repeat) start();
+  });
+  circle.addEventListener("keyup", stop);
+  circle.addEventListener("blur", stop);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+  });
+</script>

@@ -1,0 +1,21 @@
+---
+import LegalText from "@components/LegalText";
+import Layout from "Layout.astro";
+import SiteFooter from "@components/SiteFooter.astro";
+import SiteHeader from "@components/SiteHeader.astro";
+
+interface Props {
+  seo: { title: string; description: string };
+  content: string;
+}
+
+const { seo, content } = Astro.props;
+---
+
+<Layout title={seo.title} description={seo.description}>
+  <SiteHeader lang="en" />
+  <main class="legal">
+    <LegalText content={content} />
+  </main>
+  <SiteFooter lang="en" />
+</Layout>

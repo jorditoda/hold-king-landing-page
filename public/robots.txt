@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://holdking.yapplic.com/sitemap.xml

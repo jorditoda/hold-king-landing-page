@@ -1,9 +1,21 @@
 ---
-import AppRedirectionPage from "@modules/app"
 import Layout from "Layout.astro";
-import defaultTemplateConfig from "utils/config";
+import config from "utils/config";
+
+const playLink = config.googlePlayLink;
 ---
 
-<Layout {...defaultTemplateConfig}>
-  <AppRedirectionPage client:load config={defaultTemplateConfig} />
+<Layout
+  title="Hold King on Google Play"
+  description="Opens Hold King on Google Play."
+  noindex
+>
+  <main class="redirect">
+    <p>Opening Google Play…</p>
+    <a class="button" href={playLink}>Get it on Google Play</a>
+  </main>
+  <script is:inline define:vars={{ playLink }}>
+    // There is no iPhone version, so those visitors go to the home page.
+    location.replace(/iPad|iPhone|iPod/.test(navigator.userAgent) ? "/" : playLink);
+  </script>
 </Layout>

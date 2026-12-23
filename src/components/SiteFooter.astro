@@ -1,0 +1,19 @@
+---
+import { home, type Locale } from "i18n/home";
+
+interface Props {
+  lang: Locale;
+}
+
+const t = home[Astro.props.lang];
+---
+
+<footer class="site-footer">
+  <p>© {new Date().getFullYear()} Yapplic</p>
+  <nav>
+    <a href="/terms-and-conditions/">{t.terms}</a>
+    <a href="/privacy-policy/">{t.privacy}</a>
+    <a href="/cookies-policy/">{t.cookies}</a>
+    <a href="mailto:info@yapplic.com">{t.contact}</a>
+  </nav>
+</footer>
