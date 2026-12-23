@@ -1,0 +1,40 @@
+---
+import {
+  home,
+  localeName,
+  localePath,
+  locales,
+  type Locale,
+} from "i18n/home";
+
+interface Props {
+  lang: Locale;
+  showLanguages?: boolean;
+}
+
+const { lang, showLanguages = false } = Astro.props;
+---
+
+<header class="site-header">
+  <a class="brand" href={localePath[lang]}>
+    <img src="/apple-touch-icon.png" width="40" height="40" alt="" />
+    Hold King
+  </a>
+  {
+    showLanguages && (
+      <nav class="languages" aria-label={home[lang].languages}>
+        {locales.map((l) => (
+          <a
+            href={localePath[l]}
+            lang={l}
+            hreflang={l}
+            aria-label={localeName[l]}
+            aria-current={l === lang ? "page" : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+    )
+  }
+</header>
