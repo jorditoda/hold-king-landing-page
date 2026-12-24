@@ -265,11 +265,11 @@ const templateConfig: TemplateConfig = {
   privacyPolicy: {
     seo: {
       title: "Privacy Policy - Hold King",
-      description: "What data the Hold King app for Android collects, which third-party services it uses and how to contact us.",
+      description: "What data the Hold King app collects on iPhone and Android, what is public in the ranking and how to delete it.",
     },
     content: `**Privacy Policy**
 
-This privacy policy applies to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service. This service is intended for use "AS IS".
+This privacy policy applies to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as a free service. The Android version is supported by ads. The iPhone version has no ads. This service is intended for use "AS IS".
 
 **Information Collection and Use**
 
@@ -280,12 +280,13 @@ The Application collects information when you download and use it. This informat
 *   The time spent on the Application
 *   The operating system you use on your mobile device
 
-The Application does not gather precise information about the location of your mobile device.
+The Application does not ask for your device's location. The analytics service and, on Android, the ad service may work out an approximate location, such as your country or city, from your IP address.
 
-The Application collects your device's location, which helps the Service Provider determine your approximate geographical location and make use of in below ways:
+**Your Name and Times in the Ranking**
 
-*   Analytics and Improvements: Aggregated and anonymized location data helps the Service Provider to analyze user behavior, identify trends, and improve the overall performance and functionality of the Application.
-*   Third-Party Services: Periodically, the Service Provider may transmit anonymized location data to external services. These services assist them in enhancing the Application and optimizing their offerings.
+The ranking is public. To save a time, the Application asks you for a name, or chooses a random one for you, and stores it on the Service Provider's server together with your times and a random player identifier. Any other player can see your name and your times. You do not have to use your real name, and the Application never asks for an email address or a password.
+
+Your record and your settings are also kept on your phone. On iPhone, you can hide other players from the ranking, and that list stays on your phone. If you report a name, the report is an email that you send from your own mail app, so the Service Provider receives your email address with it.
 
 The Service Provider may use the information you provided to contact you from time to time to provide you with important information, required notices and marketing promotions.
 
@@ -293,13 +294,13 @@ For a better experience, while using the Application, the Service Provider may r
 
 **Third Party Access**
 
-Only aggregated, anonymized data is periodically transmitted to external services to aid the Service Provider in improving the Application and their service. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.
+Your name, your times and your player identifier are stored with Google Firebase. Data about how the Application is used is sent to Google Analytics for Firebase to help the Service Provider improve the Application. On Android, AdMob receives the data it needs to show ads. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.
 
 Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:
 
-*   [Google Play Services](https://www.google.com/policies/privacy/)
-*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en)
-*   [Google Analytics for Firebase](https://firebase.google.com/support/privacy)
+*   [Google Analytics for Firebase, Firebase Authentication and Cloud Firestore](https://firebase.google.com/support/privacy)
+*   [Google Play Services](https://www.google.com/policies/privacy/) (Android only)
+*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en) (Android only)
 
 The Service Provider may disclose User Provided and Automatically Collected Information:
 
@@ -309,11 +310,14 @@ The Service Provider may disclose User Provided and Automatically Collected Info
 
 **Opt-Out Rights**
 
-You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network.
+You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network. Uninstalling the Application does not remove your name and times from the ranking.
 
-**Data Retention Policy**
+**Data Retention and Deletion**
 
-The Service Provider will retain User Provided data for as long as you use the Application and for a reasonable time thereafter. If you'd like them to delete User Provided Data that you have provided via the Application, please contact them at info@yapplic.com and they will respond in a reasonable time.
+Your name and your times stay in the ranking until you delete them or ask for them to be deleted.
+
+*   **On iPhone:** open the settings in the Application and choose "Delete account". This deletes your name, your record and all your times in the ranking, and it cannot be undone.
+*   **On Android, or if you no longer have the Application:** write to info@yapplic.com with the name you used in the ranking and your best time, so that the Service Provider can find your data. They will respond in a reasonable time.
 
 **Children**
 
@@ -329,7 +333,7 @@ The Service Provider is concerned about safeguarding the confidentiality of your
 
 This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
 
-This privacy policy is effective as of 2025-03-10
+This privacy policy is effective as of 2026-12-24
 
 **Your Consent**
 
@@ -418,11 +422,11 @@ info@yapplic.com
   termsAndConditions: {
     seo: {
       title: "Terms and conditions - Hold King",
-      description: "Terms and conditions for using the Hold King app for Android.",
+      description: "Terms and conditions for using the Hold King app on iPhone and Android.",
     },
     content: `**Terms & Conditions**  
 
-These terms and conditions apply to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service.
+These terms and conditions apply to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as a free service. The Android version is supported by ads. The iPhone version has no ads.
 
 Upon downloading or utilizing the Application, you are automatically agreeing to the following terms. It is strongly advised that you thoroughly read and understand these terms prior to using the Application. Unauthorized copying, modification of the Application, any part of the Application, or our trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted. All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.
 
@@ -432,8 +436,8 @@ The Application stores and processes personal data that you have provided to the
 
 Please note that the Application utilizes third-party services that have their own Terms and Conditions. Below are the links to the Terms and Conditions of the third-party service providers used by the Application:
 
-*   [Google Play Services](https://policies.google.com/terms)
-*   [AdMob](https://developers.google.com/admob/terms)
+*   [Google Play Services](https://policies.google.com/terms) (Android only)
+*   [AdMob](https://developers.google.com/admob/terms) (Android only)
 *   [Google Analytics for Firebase](https://www.google.com/analytics/terms/)
 
 Please be aware that the Service Provider does not assume responsibility for certain aspects. Some functions of the Application require an active internet connection, which can be Wi-Fi or provided by your mobile network provider. The Service Provider cannot be held responsible if the Application does not function at full capacity due to lack of access to Wi-Fi or if you have exhausted your data allowance.
@@ -450,7 +454,7 @@ The Service Provider may wish to update the application at some point. The appli
 
 The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review this page regularly for any changes. The Service Provider will notify you of any changes by posting the new Terms and Conditions on this page.
 
-These terms and conditions are effective as of 2025-03-10
+These terms and conditions are effective as of 2026-12-24
 
 **Contact Us**
 
