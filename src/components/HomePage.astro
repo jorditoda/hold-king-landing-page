@@ -2,6 +2,7 @@
 import Layout from "Layout.astro";
 import SiteFooter from "@components/SiteFooter.astro";
 import SiteHeader from "@components/SiteHeader.astro";
+import StoreLinks from "@components/StoreLinks.astro";
 import { home, type Locale } from "i18n/home";
 import config from "utils/config";
 
@@ -11,7 +12,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = home[lang];
-const playLink = config.googlePlayLink;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -21,9 +21,11 @@ const structuredData = {
   url: new URL(Astro.url.pathname, Astro.site).href,
   image: new URL("/img/icon-512.png", Astro.site).href,
   applicationCategory: "GameApplication",
-  operatingSystem: "Android",
-  installUrl:
+  operatingSystem: "iOS, Android",
+  installUrl: [
+    config.appStoreLink,
     "https://play.google.com/store/apps/details?id=com.yapplic.hold_king",
+  ],
   inLanguage: lang,
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   author: { "@type": "Organization", name: "Yapplic" },
@@ -37,6 +39,7 @@ const structuredData = {
     is:inline
     set:html={JSON.stringify(structuredData)}
   />
+  <meta slot="head" name="apple-itunes-app" content="app-id=6744409513" />
   <a class="skip" href="#content">{t.skip}</a>
   <SiteHeader lang={lang} showLanguages />
   <main id="content">
@@ -44,8 +47,7 @@ const structuredData = {
       <div class="hero-text">
         <h1>{t.headline}</h1>
         <p class="lead">{t.lead}</p>
-        <a class="button" href={playLink}>{t.download}</a>
-        <p class="platform">{t.platform}</p>
+        <StoreLinks lang={lang} />
       </div>
       <div class="hero-game">
         <button
@@ -118,8 +120,7 @@ const structuredData = {
 
     <section class="closing">
       <h2>{t.closingTitle}</h2>
-      <a class="button" href={playLink}>{t.download}</a>
-      <p class="platform">{t.platform}</p>
+      <StoreLinks lang={lang} />
     </section>
   </main>
   <SiteFooter lang={lang} />
