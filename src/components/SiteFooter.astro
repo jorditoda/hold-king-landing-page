@@ -5,12 +5,15 @@ interface Props {
   lang: Locale;
 }
 
-const t = home[Astro.props.lang];
+const { lang } = Astro.props;
+const t = home[lang];
+const yapplic = `https://yapplic.com/${lang === "en" ? "" : `${lang}/`}`;
 ---
 
 <footer class="site-footer">
   <p>© {new Date().getFullYear()} Yapplic</p>
   <nav>
+    <a href={yapplic}>{t.moreApps}</a>
     <a href="/terms-and-conditions/">{t.terms}</a>
     <a href="/privacy-policy/">{t.privacy}</a>
     <a href="/cookies-policy/">{t.cookies}</a>

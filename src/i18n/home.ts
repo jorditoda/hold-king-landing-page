@@ -45,6 +45,7 @@ export interface HomeCopy {
   privacy: string;
   cookies: string;
   contact: string;
+  moreApps: string;
 }
 
 // Describe only what the published app does: a circle that turns red while held,
@@ -126,6 +127,7 @@ export const home: Record<Locale, HomeCopy> = {
     privacy: "Privacy policy",
     cookies: "Cookies policy",
     contact: "Contact",
+    moreApps: "More apps by Yapplic",
   },
   es: {
     title: "Hold King: No sueltes el dedo | Juego de reto para Android",
@@ -203,6 +205,7 @@ export const home: Record<Locale, HomeCopy> = {
     privacy: "Política de privacidad",
     cookies: "Política de cookies",
     contact: "Contacto",
+    moreApps: "Más apps de Yapplic",
   },
   ca: {
     title: "Hold King: No deixis anar | Joc de repte per a Android",
@@ -280,5 +283,6 @@ export const home: Record<Locale, HomeCopy> = {
     privacy: "Política de privacitat",
     cookies: "Política de galetes",
     contact: "Contacte",
+    moreApps: "Més apps de Yapplic",
   },
 };
