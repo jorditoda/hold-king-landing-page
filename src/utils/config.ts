@@ -14,7 +14,8 @@ const templateConfig: TemplateConfig = {
   forceTheme: false,
   // Shows switch to toggle between dark and light modes
   showThemeSwitch: true,
-//   appStoreLink: "https://apps.apple.com/us/app/pointer-pointer/id6743094753",
+  // Without a country, Apple opens the visitor's own store.
+  appStoreLink: "https://apps.apple.com/app/hold-king/id6744409513",
   // The referrer lets Play Console tell visits from this website apart
   // (UTM source "holdking_web", UTM campaign "landing").
   googlePlayLink:
