@@ -474,6 +474,10 @@ summary {
   justify-items: center;
   gap: 1.5rem;
   text-align: center;
+
+  .stores {
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
