@@ -1,0 +1,47 @@
+---
+// The button of the app, with its proportions: a face of radius 93 that sinks
+// 14 into a collar of radius 126 with ten lights.
+interface Props {
+  time: string;
+  pressed?: boolean;
+  /** How many of the ten lights are on. */
+  lit?: number;
+}
+
+const { time, pressed = false, lit = 0 } = Astro.props;
+
+// The top is left free for the crown.
+const FREE = 0.56;
+const lights = Array.from({ length: 10 }, (_, i) => {
+  const angle = -Math.PI / 2 + FREE + (i * 2 * (Math.PI - FREE)) / 9;
+  return {
+    x: (Math.cos(angle) * 113).toFixed(1),
+    y: (Math.sin(angle) * 113).toFixed(1),
+  };
+});
+---
+
+<svg
+  class:list={["arcade", { pressed }]}
+  viewBox="-126 -126 252 252"
+  aria-hidden="true"
+>
+  <circle r="126" fill="#0b1647"></circle>
+  {
+    lights.map(({ x, y }, i) => (
+      <circle class:list={["light", { on: i < lit }]} cx={x} cy={y} r="6" />
+    ))
+  }
+  <circle cy="7" r="93" fill="#b3202f"></circle>
+  <g class="face">
+    <circle r="93" fill="#ff4d4f"></circle>
+    <path
+      d="M-67.5 -42.9A80 80 0 0 1 -5 -79.8"
+      fill="none"
+      stroke="#fff"
+      stroke-opacity="0.55"
+      stroke-width="5.6"
+      stroke-linecap="round"></path>
+  </g>
+  <text class="time" y="20" text-anchor="middle">{time}</text>
+</svg>

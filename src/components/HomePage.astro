@@ -1,4 +1,7 @@
 ---
+import ArcadeButton from "@components/ArcadeButton.astro";
+import Crown from "@components/Crown.astro";
+import DuelBoard from "@components/DuelBoard.astro";
 import Layout from "Layout.astro";
 import SiteFooter from "@components/SiteFooter.astro";
 import SiteHeader from "@components/SiteHeader.astro";
@@ -12,6 +15,21 @@ interface Props {
 const { lang } = Astro.props;
 const t = home[lang];
 const playLink = config.googlePlayLink;
+
+const steps = [
+  { time: "0.00" },
+  { time: "31.62", pressed: true, lit: 1 },
+  { time: "47.12" },
+];
+
+const ranking = [
+  { name: "Liam", time: "83.41" },
+  { name: "Ava", time: "71.09" },
+  { name: "Noah", time: "64.77" },
+  { name: "Mia", time: "58.20" },
+  { name: t.rankingYou, time: "47.12", you: true },
+  { name: "Pau", time: "41.62" },
+];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -48,21 +66,29 @@ const structuredData = {
         <p class="platform">{t.platform}</p>
       </div>
       <div class="hero-game">
-        <button
-          type="button"
-          class="circle"
-          id="circle"
-          aria-label={t.circleLabel}
-          data-taunts={JSON.stringify(t.taunts)}
-          data-result={t.result}
-          data-cta={t.resultCta}
-        >
-          <span id="time">0.00</span>
-        </button>
+        <div class="game">
+          <div class="rays" id="rays"></div>
+          <button
+            type="button"
+            class="circle"
+            id="circle"
+            aria-label={t.circleLabel}
+            data-taunts={JSON.stringify(t.taunts)}
+            data-result={t.result}
+            data-cta={t.resultCta}
+            data-new-record={t.newRecord}
+            data-record={t.record}
+            data-too-short={t.tooShort}
+          >
+            <ArcadeButton time="0.00" />
+          </button>
+          <Crown />
+        </div>
         <p class="feedback">
           <span id="feedback">{t.circleHint}</span>
           <span id="result" role="status"></span>
         </p>
+        <p class="record" id="record" hidden></p>
       </div>
     </section>
 
@@ -72,9 +98,13 @@ const structuredData = {
         {
           t.steps.map((step, i) => (
             <li>
-              <span class:list={["dot", { held: i === 1 }]} aria-hidden="true">
-                {["0.00", "31.62", "47.00"][i]}
-              </span>
+              <div class="scene">
+                <div class="rays" />
+                <div class="game">
+                  <ArcadeButton {...steps[i]} />
+                  <Crown class={i === 1 ? "unearned" : undefined} />
+                </div>
+              </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -87,19 +117,32 @@ const structuredData = {
       <div>
         <h2>{t.rankingTitle}</h2>
         {t.rankingText.map((p) => <p>{p}</p>)}
-        <h3>{t.friendsTitle}</h3>
-        <p>{t.friendsText}</p>
       </div>
       <figure>
-        <img
-          src="/img/ranking.webp"
-          width="724"
-          height="852"
-          loading="lazy"
-          alt={t.rankingAlt}
-        />
+        <ol>
+          {
+            ranking.map(({ name, time, you }, i) => (
+              <li class:list={{ you }}>
+                <span class="rank">
+                  {i === 0 && <Crown />}
+                  {i + 1}
+                </span>
+                <span class="name">{name}</span>
+                <span>{time} s</span>
+              </li>
+            ))
+          }
+        </ol>
         <figcaption>{t.rankingCaption}</figcaption>
       </figure>
+    </section>
+
+    <section class="duel">
+      <div>
+        <h2>{t.duelTitle}</h2>
+        {t.duelText.map((p) => <p>{p}</p>)}
+      </div>
+      <DuelBoard />
     </section>
 
     <section class="faq">
@@ -117,6 +160,7 @@ const structuredData = {
     </section>
 
     <section class="closing">
+      <Crown />
       <h2>{t.closingTitle}</h2>
       <a class="button" href={playLink}>{t.download}</a>
       <p class="platform">{t.platform}</p>
@@ -126,24 +170,62 @@ const structuredData = {
 </Layout>
 
 <script>
-  // Same rules as the app: the clock runs while the circle is held, and
-  // lifting the finger or sliding it more than a few pixels ends the attempt.
-  const SLIDE_LIMIT = 18;
+  // Same rules as the app: the clock runs while the button is held, sliding off
+  // it ends the attempt, and anything under a second is an accidental tap.
+  const MINIMUM = 1;
+  // Background by seconds held, in RGB.
+  const HEAT: [number, number[]][] = [
+    [0, [33, 69, 196]],
+    [10, [90, 43, 176]],
+    [30, [154, 31, 120]],
+    [60, [163, 34, 27]],
+  ];
+  const CONFETTI = ["#ffc93c", "#ff4d4f", "#ff8cc6", "#6fd3ff"];
+
+  const root = document.documentElement;
   const circle = document.querySelector<HTMLButtonElement>("#circle")!;
-  const time = document.querySelector<HTMLElement>("#time")!;
+  const time = circle.querySelector<SVGTextElement>(".time")!;
+  const lights = circle.querySelectorAll<SVGCircleElement>(".light");
+  const crown = circle.parentElement!.querySelector<SVGElement>(".crown")!;
+  const rays = document.querySelector<HTMLElement>("#rays")!;
   const feedback = document.querySelector<HTMLElement>("#feedback")!;
   const result = document.querySelector<HTMLElement>("#result")!;
-  const taunts: [number, string][] = JSON.parse(circle.dataset.taunts!);
+  const record = document.querySelector<HTMLElement>("#record")!;
+  const copy = circle.dataset;
+  const taunts: [number, string][] = JSON.parse(copy.taunts!);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   let startedAt = 0;
   let frame = 0;
-  let origin = { x: 0, y: 0 };
+  let best = 0;
 
   const elapsed = () => (performance.now() - startedAt) / 1000;
 
+  function heat(seconds: number) {
+    const next = HEAT.findIndex(([at]) => at > seconds);
+    if (next < 0) return `rgb(${HEAT[HEAT.length - 1][1]})`;
+    const [from, cool] = HEAT[next - 1];
+    const [to, warm] = HEAT[next];
+    const mix = (seconds - from) / (to - from);
+    return `rgb(${cool.map((c, i) => Math.round(c + (warm[i] - c) * mix))})`;
+  }
+
+  function showTime(seconds: number) {
+    time.textContent = seconds.toFixed(2);
+    time.classList.toggle("long", seconds >= 100);
+    const whole = Math.floor(seconds);
+    // One light per second; at 10, 20... all of them stay on.
+    const lit = whole && (whole % lights.length || lights.length);
+    lights.forEach((light, i) => light.classList.toggle("on", i < lit));
+  }
+
   function tick() {
     const seconds = elapsed();
-    time.textContent = seconds.toFixed(2);
+    showTime(seconds);
+    document.body.style.backgroundColor = heat(seconds);
+    if (!calm.matches) rays.style.rotate = `${seconds / 6}rad`;
+    // While playing, the crown has to be earned again.
+    crown.classList.toggle("unearned", best > 0 && seconds <= best);
     const taunt = taunts.filter(([at]) => seconds >= at).pop();
     feedback.textContent = taunt ? taunt[1] : "";
     frame = requestAnimationFrame(tick);
@@ -153,32 +235,93 @@ const structuredData = {
     if (startedAt) return;
     startedAt = performance.now();
     result.textContent = "";
-    document.documentElement.classList.add("holding");
+    root.classList.add("holding");
     tick();
   }
 
   function stop() {
     if (!startedAt) return;
-    const seconds = elapsed().toFixed(2);
+    const seconds = elapsed();
     startedAt = 0;
     cancelAnimationFrame(frame);
-    document.documentElement.classList.remove("holding");
-    time.textContent = seconds;
+    root.classList.remove("holding");
+    document.body.style.backgroundColor = "";
+    crown.classList.remove("unearned");
     feedback.textContent = "";
-    const message = circle.dataset.result!.replace("{t}", seconds);
-    result.textContent = `${message} ${circle.dataset.cta}`;
+    showTime(seconds);
+    if (seconds < MINIMUM) {
+      result.textContent = copy.tooShort!;
+      return;
+    }
+    const held = seconds.toFixed(2);
+    result.textContent = `${copy.result!.replace("{t}", held)} ${copy.cta}`;
+    if (seconds <= best) return;
+    best = seconds;
+    const title = document.createElement("strong");
+    title.textContent = copy.newRecord!;
+    result.prepend(title, " ");
+    record.textContent = copy.record!.replace("{t}", held);
+    record.hidden = false;
+    celebrate();
+  }
+
+  /** One burst of confetti from the button. */
+  function celebrate() {
+    if (calm.matches) return;
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    canvas.className = "confetti";
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    document.body.append(canvas);
+    const box = circle.getBoundingClientRect();
+    const originX = box.left + box.width / 2;
+    const originY = box.top + box.height / 4;
+    const pieces = Array.from({ length: 90 }, (_, i) => {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
+      const speed = 0.35 + Math.random() * 0.75;
+      return {
+        color: CONFETTI[i % CONFETTI.length],
+        x: Math.cos(angle) * speed * 420,
+        y: Math.sin(angle) * speed * 620,
+        spin: Math.random() * 14 - 7,
+        size: 7 + Math.random() * 8,
+      };
+    });
+    const began = performance.now();
+    const draw = () => {
+      const t = (performance.now() - began) / 2400;
+      if (t >= 1) return canvas.remove();
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.globalAlpha = Math.min(1, (1 - t) * 4);
+      for (const { color, x, y, spin, size } of pieces) {
+        context.save();
+        context.translate(originX + x * t, originY + y * t + 900 * t * t);
+        context.rotate(spin * t);
+        context.fillStyle = color;
+        context.fillRect(-size / 2, -size * 0.3, size, size * 0.6);
+        context.restore();
+      }
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  function isOnButton(event: PointerEvent) {
+    const box = circle.getBoundingClientRect();
+    const x = event.clientX - box.left - box.width / 2;
+    const y = event.clientY - box.top - box.height / 2;
+    return Math.hypot(x, y) <= box.width / 2;
   }
 
   circle.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || !event.isPrimary) return;
-    origin = { x: event.clientX, y: event.clientY };
     circle.setPointerCapture(event.pointerId);
     start();
   });
   circle.addEventListener("pointermove", (event) => {
-    if (!event.isPrimary) return;
-    const slid = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
-    if (slid > SLIDE_LIMIT) stop();
+    if (event.isPrimary && !isOnButton(event)) stop();
   });
   circle.addEventListener("pointerup", stop);
   circle.addEventListener("pointercancel", stop);

@@ -1,0 +1,39 @@
+---
+// A duel halfway through: three players still hold their circle and one is out.
+const players = [
+  { face: "#e83a41", edge: "#9b1c2a" },
+  { face: "#45b4ff", edge: "#1c6fb0", ink: true },
+  { face: "#46d07a", edge: "#1f8a4a", ink: true },
+  { face: "#55619a", edge: "#333d6f", out: true },
+];
+---
+
+<div class="duel-board" aria-hidden="true">
+  {
+    players.map(({ face, edge, ink, out }, i) => (
+      <svg class:list={["duel-circle", { pressed: !out }]} viewBox="-110 -110 220 220">
+        <circle r="110" fill={out ? "#0b1647" : "#fff"} />
+        <circle cy="7" r="93" fill={edge} />
+        <g class="face">
+          <circle r="93" fill={face} />
+          <path
+            d="M-67.5 -42.9A80 80 0 0 1 -5 -79.8"
+            fill="none"
+            stroke="#fff"
+            stroke-opacity="0.55"
+            stroke-width="5.6"
+            stroke-linecap="round"
+          />
+        </g>
+        <text y={out ? 6 : 22} text-anchor="middle" fill={ink ? "#0b1647" : "#fff"}>
+          {i + 1}
+        </text>
+        {out && (
+          <text class="duel-place" y="38" text-anchor="middle" fill="#fff">
+            #4 · 18.20
+          </text>
+        )}
+      </svg>
+    ))
+  }
+</div>

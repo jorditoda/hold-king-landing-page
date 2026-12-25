@@ -28,14 +28,18 @@ export interface HomeCopy {
   /** "{t}" is replaced with the visitor's time in seconds. */
   result: string;
   resultCta: string;
+  newRecord: string;
+  /** "{t}" is replaced with the visitor's best time in seconds. */
+  record: string;
+  tooShort: string;
   howTitle: string;
   steps: { title: string; text: string }[];
   rankingTitle: string;
   rankingText: string[];
-  rankingAlt: string;
+  rankingYou: string;
   rankingCaption: string;
-  friendsTitle: string;
-  friendsText: string;
+  duelTitle: string;
+  duelText: string[];
   faqTitle: string;
   faq: { q: string; a: string }[];
   closingTitle: string;
@@ -48,14 +52,14 @@ export interface HomeCopy {
   moreApps: string;
 }
 
-// Describe only what the published app does: a circle that turns red while held,
-// a timer in hundredths, and a world ranking. No vibration, sounds or moving dot.
+// Describe only what the app does: a red button, a background that heats up while
+// you hold, a timer in hundredths, a world ranking, and duels on one device.
 export const home: Record<Locale, HomeCopy> = {
   en: {
     title: "Hold King: Don't Let Go | Finger hold challenge for Android",
     description:
       "Hold your finger on the circle as long as you can and climb the world ranking. A free Android game with one rule: don't let go.",
-    ogAlt: "Hold King: a red circle with a timer at 47.00 seconds",
+    ogAlt: "Hold King: a red button with a gold crown and a timer at 47.12 seconds",
     headline: "How long can you hold?",
     lead: "Put your finger on the circle and don't let go. That's the whole game. Try it right here.",
     download: "Get it on Google Play",
@@ -71,19 +75,22 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     result: "You held for {t} seconds.",
     resultCta: "In the app, your time goes on the world ranking.",
+    newRecord: "New record!",
+    record: "Your record: {t} s",
+    tooShort: "Keep your finger down to play.",
     howTitle: "How to play",
     steps: [
       {
-        title: "Press the blue circle",
+        title: "Press the red button",
         text: "No menus and no tutorial. The game starts when your finger lands.",
       },
       {
-        title: "Hold while it's red",
-        text: "The clock runs in hundredths of a second, and the screen stays on for as long as you last.",
+        title: "Hold while it heats up",
+        text: "The clock runs in hundredths of a second, and the background goes from blue to red the longer you last.",
       },
       {
         title: "Let go and it's over",
-        text: "Lift your finger or slide it away and your time is saved.",
+        text: "Lift your finger or slide it off the button and your time is saved.",
       },
     ],
     rankingTitle: "One ranking for the whole world",
@@ -91,12 +98,14 @@ export const home: Record<Locale, HomeCopy> = {
       "Pick your name after your first game. From then on, every time you set goes on the same list as everyone else's, longest first.",
       "Open the ranking, see who is above you, and go again.",
     ],
-    rankingAlt:
-      "Ranking screen in Hold King, listing players by how many seconds they held",
-    rankingCaption: "Ranking screen with sample names and times.",
-    friendsTitle: "Pass the phone around",
-    friendsText:
-      "A waiting room, a long trip, a bet over who pays for coffee. Everyone gets one finger and one try.",
+    rankingYou: "Alex (you)",
+    rankingCaption: "Sample names and times.",
+    duelTitle: "Duel: the last one holding wins",
+    duelText: [
+      "A waiting room, a long trip, a bet over who pays for coffee. Put one phone or tablet in the middle and give everyone their own circle.",
+      "When every circle is held, a three-second countdown starts the duel. Let go and you're out. The last one holding wins, and a rematch is one tap away.",
+      "Two to ten players, depending on how many fingers the screen can detect at once. Duels don't count for the ranking.",
+    ],
     faqTitle: "Questions",
     faq: [
       {
@@ -105,7 +114,7 @@ export const home: Record<Locale, HomeCopy> = {
       },
       {
         q: "How is my time measured?",
-        a: "From the moment your finger touches the circle until you lift it or slide it away, in hundredths of a second.",
+        a: "From the moment your finger touches the circle until you lift it or slide it off the button, in hundredths of a second.",
       },
       {
         q: "Do I need an account?",
@@ -133,7 +142,7 @@ export const home: Record<Locale, HomeCopy> = {
     title: "Hold King: No sueltes el dedo | Juego de reto para Android",
     description:
       "Mantén el dedo en el círculo todo lo que puedas y sube al ranking mundial. Un juego gratis para Android con una sola regla: no lo sueltes.",
-    ogAlt: "Hold King: un círculo rojo con el cronómetro en 47.00 segundos",
+    ogAlt: "Hold King: un botón rojo con una corona dorada y el cronómetro en 47.12 segundos",
     headline: "¿Cuánto aguantas sin soltar?",
     lead: "Pon el dedo en el círculo y no lo sueltes. Ese es todo el juego. Pruébalo aquí mismo.",
     download: "Descargar en Google Play",
@@ -149,19 +158,22 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     result: "Has aguantado {t} segundos.",
     resultCta: "En la app, tu tiempo entra en el ranking mundial.",
+    newRecord: "¡Nuevo récord!",
+    record: "Tu récord: {t} s",
+    tooShort: "Mantén el dedo pulsado para jugar.",
     howTitle: "Cómo se juega",
     steps: [
       {
-        title: "Pulsa el círculo azul",
+        title: "Pulsa el botón rojo",
         text: "Sin menús ni tutoriales. La partida empieza cuando pones el dedo.",
       },
       {
-        title: "Aguanta mientras esté rojo",
-        text: "El tiempo corre con centésimas y la pantalla no se apaga mientras juegas.",
+        title: "Aguanta mientras se calienta",
+        text: "El tiempo corre con centésimas y el fondo pasa del azul al rojo cuanto más aguantas.",
       },
       {
         title: "Suelta y se acabó",
-        text: "Si levantas el dedo o lo deslizas fuera, tu tiempo queda guardado.",
+        text: "Si levantas el dedo o lo sacas del botón, tu tiempo queda guardado.",
       },
     ],
     rankingTitle: "Un solo ranking para todo el mundo",
@@ -169,12 +181,14 @@ export const home: Record<Locale, HomeCopy> = {
       "Elige tu nombre después de la primera partida. A partir de ahí, cada tiempo que hagas entra en la misma lista que los de los demás, de más a menos.",
       "Abre el ranking, mira a quién tienes por encima y vuelve a intentarlo.",
     ],
-    rankingAlt:
-      "Pantalla de ranking de Hold King, con los jugadores ordenados por los segundos que han aguantado",
-    rankingCaption: "Pantalla de ranking con nombres y tiempos de ejemplo.",
-    friendsTitle: "Pasa el móvil",
-    friendsText:
-      "Una sala de espera, un viaje largo, una apuesta a ver quién paga el café. Un dedo y un intento por persona.",
+    rankingYou: "Alex (tú)",
+    rankingCaption: "Nombres y tiempos de ejemplo.",
+    duelTitle: "Duelo: gana el último que suelta",
+    duelText: [
+      "Una sala de espera, un viaje largo, una apuesta a ver quién paga el café. Poned un móvil o una tableta en medio y que cada uno tenga su círculo.",
+      "Cuando todos lo mantenéis pulsado, una cuenta atrás de tres segundos da la salida. Quien suelta queda fuera. Gana el último que aguanta, y la revancha está a un toque.",
+      "De dos a diez jugadores, según cuántos dedos detecte la pantalla a la vez. Los duelos no cuentan para el ranking.",
+    ],
     faqTitle: "Preguntas",
     faq: [
       {
@@ -183,7 +197,7 @@ export const home: Record<Locale, HomeCopy> = {
       },
       {
         q: "¿Cómo se mide mi tiempo?",
-        a: "Desde que el dedo toca el círculo hasta que lo levantas o lo deslizas fuera, con centésimas de segundo.",
+        a: "Desde que el dedo toca el círculo hasta que lo levantas o lo sacas del botón, con centésimas de segundo.",
       },
       {
         q: "¿Necesito una cuenta?",
@@ -211,7 +225,7 @@ export const home: Record<Locale, HomeCopy> = {
     title: "Hold King: No deixis anar | Joc de repte per a Android",
     description:
       "Mantén el dit al cercle tant com puguis i puja al rànquing mundial. Un joc gratuït per a Android amb una sola regla: no deixis anar.",
-    ogAlt: "Hold King: un cercle vermell amb el cronòmetre a 47.00 segons",
+    ogAlt: "Hold King: un botó vermell amb una corona daurada i el cronòmetre a 47.12 segons",
     headline: "Quant aguantes sense deixar anar?",
     lead: "Posa el dit al cercle i no el deixis anar. Això és tot el joc. Prova-ho aquí mateix.",
     download: "Descarrega'l a Google Play",
@@ -227,19 +241,22 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     result: "Has aguantat {t} segons.",
     resultCta: "A l'app, el teu temps entra al rànquing mundial.",
+    newRecord: "Nou rècord!",
+    record: "El teu rècord: {t} s",
+    tooShort: "Mantén el dit premut per jugar.",
     howTitle: "Com es juga",
     steps: [
       {
-        title: "Prem el cercle blau",
+        title: "Prem el botó vermell",
         text: "Sense menús ni tutorials. La partida comença quan hi poses el dit.",
       },
       {
-        title: "Aguanta mentre sigui vermell",
-        text: "El temps corre amb centèsimes i la pantalla no s'apaga mentre jugues.",
+        title: "Aguanta mentre s'escalfa",
+        text: "El temps corre amb centèsimes i el fons passa del blau al vermell com més aguantes.",
       },
       {
         title: "Deixa anar i s'ha acabat",
-        text: "Si aixeques el dit o el fas lliscar fora, el teu temps queda desat.",
+        text: "Si aixeques el dit o el treus del botó, el teu temps queda desat.",
       },
     ],
     rankingTitle: "Un sol rànquing per a tothom",
@@ -247,12 +264,14 @@ export const home: Record<Locale, HomeCopy> = {
       "Tria el teu nom després de la primera partida. A partir d'aquí, cada temps que facis entra a la mateixa llista que els dels altres, de més a menys.",
       "Obre el rànquing, mira qui tens per sobre i torna-ho a provar.",
     ],
-    rankingAlt:
-      "Pantalla de rànquing de Hold King, amb els jugadors ordenats pels segons que han aguantat",
-    rankingCaption: "Pantalla de rànquing amb noms i temps d'exemple.",
-    friendsTitle: "Passa el mòbil",
-    friendsText:
-      "Una sala d'espera, un viatge llarg, una juguesca a veure qui paga el cafè. Un dit i un intent per persona.",
+    rankingYou: "Alex (tu)",
+    rankingCaption: "Noms i temps d'exemple.",
+    duelTitle: "Duel: guanya l'últim que deixa anar",
+    duelText: [
+      "Una sala d'espera, un viatge llarg, una juguesca a veure qui paga el cafè. Poseu un mòbil o una tauleta al mig i que cadascú tingui el seu cercle.",
+      "Quan tots el manteniu premut, un compte enrere de tres segons dona la sortida. Qui deixa anar queda fora. Guanya l'últim que aguanta, i la revenja és a un toc.",
+      "De dos a deu jugadors, segons quants dits detecti la pantalla alhora. Els duels no compten per al rànquing.",
+    ],
     faqTitle: "Preguntes",
     faq: [
       {
@@ -261,7 +280,7 @@ export const home: Record<Locale, HomeCopy> = {
       },
       {
         q: "Com es mesura el meu temps?",
-        a: "Des que el dit toca el cercle fins que l'aixeques o el fas lliscar fora, amb centèsimes de segon.",
+        a: "Des que el dit toca el cercle fins que l'aixeques o el treus del botó, amb centèsimes de segon.",
       },
       {
         q: "Necessito un compte?",
