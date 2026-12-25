@@ -407,6 +407,7 @@ h1 {
 
 .how,
 .ranking,
+.duel,
 .faq {
   padding-block: 4rem;
 }
@@ -451,7 +452,8 @@ h1 {
   }
 }
 
-.ranking {
+.ranking,
+.duel {
   display: grid;
   gap: 3rem;
   align-items: center;
@@ -460,15 +462,32 @@ h1 {
     margin-top: 1rem;
     max-width: 34rem;
   }
+}
 
-  h3 {
-    margin-top: 2.5rem;
-  }
+.duel-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  width: min(100%, 26rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--night);
+}
 
-  h3 + p {
-    margin-top: 0.4rem;
-  }
+.duel-circle {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font-size: 60px;
+  font-weight: 700;
+}
 
+.duel-place {
+  font-size: 26px;
+}
+
+.ranking {
   figure {
     margin: 0 auto;
     width: min(100%, 26rem);
@@ -584,6 +603,15 @@ summary {
 
   .ranking {
     grid-template-columns: 1.2fr 1fr;
+  }
+
+  .duel {
+    grid-template-columns: 1fr 1.2fr;
+
+    // Swaps sides with the ranking above.
+    .duel-board {
+      order: -1;
+    }
   }
 
   .faq {

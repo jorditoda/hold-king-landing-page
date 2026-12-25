@@ -38,8 +38,8 @@ export interface HomeCopy {
   rankingText: string[];
   rankingYou: string;
   rankingCaption: string;
-  friendsTitle: string;
-  friendsText: string;
+  duelTitle: string;
+  duelText: string[];
   faqTitle: string;
   faq: { q: string; a: string }[];
   closingTitle: string;
@@ -53,7 +53,7 @@ export interface HomeCopy {
 }
 
 // Describe only what the app does: a red button, a background that heats up while
-// you hold, a timer in hundredths, and a world ranking.
+// you hold, a timer in hundredths, a world ranking, and duels on one device.
 export const home: Record<Locale, HomeCopy> = {
   en: {
     title: "Hold King: Don't Let Go | Finger hold challenge for Android",
@@ -100,9 +100,12 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     rankingYou: "Alex (you)",
     rankingCaption: "Sample names and times.",
-    friendsTitle: "Pass the phone around",
-    friendsText:
-      "A waiting room, a long trip, a bet over who pays for coffee. Everyone gets one finger and one try.",
+    duelTitle: "Duel: the last one holding wins",
+    duelText: [
+      "A waiting room, a long trip, a bet over who pays for coffee. Put one phone or tablet in the middle and give everyone their own circle.",
+      "When every circle is held, a three-second countdown starts the duel. Let go and you're out. The last one holding wins, and a rematch is one tap away.",
+      "Two to ten players, depending on how many fingers the screen can detect at once. Duels don't count for the ranking.",
+    ],
     faqTitle: "Questions",
     faq: [
       {
@@ -180,9 +183,12 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     rankingYou: "Alex (tú)",
     rankingCaption: "Nombres y tiempos de ejemplo.",
-    friendsTitle: "Pasa el móvil",
-    friendsText:
-      "Una sala de espera, un viaje largo, una apuesta a ver quién paga el café. Un dedo y un intento por persona.",
+    duelTitle: "Duelo: gana el último que suelta",
+    duelText: [
+      "Una sala de espera, un viaje largo, una apuesta a ver quién paga el café. Poned un móvil o una tableta en medio y que cada uno tenga su círculo.",
+      "Cuando todos lo mantenéis pulsado, una cuenta atrás de tres segundos da la salida. Quien suelta queda fuera. Gana el último que aguanta, y la revancha está a un toque.",
+      "De dos a diez jugadores, según cuántos dedos detecte la pantalla a la vez. Los duelos no cuentan para el ranking.",
+    ],
     faqTitle: "Preguntas",
     faq: [
       {
@@ -260,9 +266,12 @@ export const home: Record<Locale, HomeCopy> = {
     ],
     rankingYou: "Alex (tu)",
     rankingCaption: "Noms i temps d'exemple.",
-    friendsTitle: "Passa el mòbil",
-    friendsText:
-      "Una sala d'espera, un viatge llarg, una juguesca a veure qui paga el cafè. Un dit i un intent per persona.",
+    duelTitle: "Duel: guanya l'últim que deixa anar",
+    duelText: [
+      "Una sala d'espera, un viatge llarg, una juguesca a veure qui paga el cafè. Poseu un mòbil o una tauleta al mig i que cadascú tingui el seu cercle.",
+      "Quan tots el manteniu premut, un compte enrere de tres segons dona la sortida. Qui deixa anar queda fora. Guanya l'últim que aguanta, i la revenja és a un toc.",
+      "De dos a deu jugadors, segons quants dits detecti la pantalla alhora. Els duels no compten per al rànquing.",
+    ],
     faqTitle: "Preguntes",
     faq: [
       {

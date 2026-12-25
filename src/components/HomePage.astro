@@ -1,6 +1,7 @@
 ---
 import ArcadeButton from "@components/ArcadeButton.astro";
 import Crown from "@components/Crown.astro";
+import DuelBoard from "@components/DuelBoard.astro";
 import Layout from "Layout.astro";
 import SiteFooter from "@components/SiteFooter.astro";
 import SiteHeader from "@components/SiteHeader.astro";
@@ -116,8 +117,6 @@ const structuredData = {
       <div>
         <h2>{t.rankingTitle}</h2>
         {t.rankingText.map((p) => <p>{p}</p>)}
-        <h3>{t.friendsTitle}</h3>
-        <p>{t.friendsText}</p>
       </div>
       <figure>
         <ol>
@@ -136,6 +135,14 @@ const structuredData = {
         </ol>
         <figcaption>{t.rankingCaption}</figcaption>
       </figure>
+    </section>
+
+    <section class="duel">
+      <div>
+        <h2>{t.duelTitle}</h2>
+        {t.duelText.map((p) => <p>{p}</p>)}
+      </div>
+      <DuelBoard />
     </section>
 
     <section class="faq">
