@@ -1,20 +1,24 @@
 @font-face {
-  font-family: "Rowdies";
-  src: url("/fonts/Rowdies-Bold.woff2") format("woff2");
-  font-weight: bold;
+  font-family: "Rubik";
+  src: url("/fonts/Rubik.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
 }
 
-// Colours come from the app (blue and red circle) and the Play listing (navy).
+// Colours, shapes and font come from the app.
 :root {
-  --navy: #0e1630;
-  --navy-light: #1e2f6e;
-  --blue: #448aff;
-  --red: #ff5252;
+  --royal: #2145c4;
+  --royal-light: #3a5edd;
+  --night: #14266f;
+  --ink: #0b1647;
+  --red: #c62f3c;
+  --gold: #ffc93c;
+  --gold-edge: #c98a12;
+  --silver: #d9e0f2;
+  --bronze: #f0a46b;
   --text: #ffffff;
-  --muted: #c3d0f5;
-  --line: rgb(195 208 245 / 0.22);
-  --display: "Rowdies", system-ui, sans-serif;
+  --muted: #d3dcff;
+  --radius: 18px;
   color-scheme: dark;
 }
 
@@ -24,17 +28,23 @@
   box-sizing: border-box;
 }
 
+// The rays are wider than the page. With this on both, the body cuts them.
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
-  background: var(--navy);
+  background: var(--royal);
   color: var(--text);
-  font: 1.125rem/1.6 system-ui, Roboto, "Segoe UI", sans-serif;
+  font: 1.125rem/1.6 "Rubik", system-ui, sans-serif;
   overflow-wrap: break-word;
+  overflow-x: clip;
+  transition: background-color 0.4s;
 }
 
 h1,
 h2 {
-  font-family: var(--display);
   line-height: 1.08;
   text-wrap: balance;
   margin: 0;
@@ -81,7 +91,7 @@ main > section,
     top: 1rem;
     z-index: 2;
     background: var(--text);
-    color: var(--navy);
+    color: var(--ink);
     padding: 0.5rem 1rem;
   }
 }
@@ -98,7 +108,8 @@ main > section,
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font: bold 1.25rem var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 
@@ -128,23 +139,30 @@ main > section,
   }
 }
 
+// Raised like the ones in the app: they sink when pressed.
 .button {
   display: inline-block;
-  background: var(--text);
-  color: var(--navy);
+  background: var(--gold);
+  color: var(--ink);
   font-weight: 700;
   text-decoration: none;
-  padding: 0.9rem 1.75rem;
-  border-radius: 999px;
+  padding: 0.9rem clamp(1rem, 6vw, 1.75rem);
+  border-radius: var(--radius);
+  box-shadow: 0 5px 0 var(--gold-edge);
 
   &:hover {
-    background: var(--muted);
+    background: #ffd35f;
+  }
+
+  &:active {
+    translate: 0 4px;
+    box-shadow: 0 1px 0 var(--gold-edge);
   }
 }
 
 .platform {
   font-size: 1rem;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 // Hero
@@ -154,27 +172,10 @@ main > section,
   gap: 2rem;
   padding-block: 1.5rem 4rem;
   text-align: center;
-
-  // The glow behind the page follows the state of the circle.
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: min(100vh, 60rem);
-    z-index: -1;
-    background: linear-gradient(var(--navy-light), var(--navy));
-  }
-
-  &::after {
-    background: linear-gradient(#8f2338, var(--navy));
-    opacity: 0;
-    transition: opacity 0.5s;
-  }
 }
 
 h1 {
-  font-size: clamp(2.4rem, 6.5vw, 4.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
 }
 
 .lead {
@@ -185,19 +186,112 @@ h1 {
 
 .hero-text,
 .site-header {
-  transition: opacity 0.5s;
+  transition: opacity 0.2s;
+}
+
+.rays {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  // The centre of the button.
+  top: 59.35%;
+  width: min(200vh, 120rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgb(255 255 255 / 0.07) 0 15deg,
+    transparent 0 30deg
+  );
+  mask: radial-gradient(closest-side, #000 60%, transparent);
+  pointer-events: none;
+}
+
+// The button with its crown on top.
+.game {
+  position: relative;
+  width: min(72vw, 40vh, 26rem);
+  min-width: 13rem;
+  // The button is square; the rest is for the crown that shows above it.
+  aspect-ratio: 252 / 310;
+  display: grid;
+  align-content: end;
+  margin: 0 auto;
+}
+
+.game > .crown {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 41.3%;
+  translate: -50%;
+  transform-origin: bottom;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.crown {
+  overflow: visible;
+}
+
+.crown-outline {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.unearned {
+  scale: 0.85;
+
+  .crown-gold {
+    opacity: 0;
+  }
+}
+
+.arcade {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.light {
+  fill: #3b4c93;
+
+  &.on {
+    fill: var(--gold);
+  }
+}
+
+.face {
+  transform: translateY(-7px);
+  transition: transform 0.09s;
+}
+
+.pressed .face,
+.holding .circle .face {
+  transform: translateY(7px);
+}
+
+.time {
+  fill: #fff;
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  &.long {
+    font-size: 46px;
+  }
 }
 
 .circle {
-  width: min(66vw, 38vh, 27rem);
-  min-width: 13rem;
-  aspect-ratio: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--blue);
-  color: #fff;
-  font: 400 clamp(3rem, 8vw, 5.5rem) / 1 Roboto, system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
+  background: none;
+  font: inherit;
   cursor: pointer;
   touch-action: none;
   user-select: none;
@@ -208,23 +302,43 @@ h1 {
 
 .feedback {
   min-height: 3.6rem;
-  max-width: 24rem;
+  max-width: 26rem;
   margin: 1.25rem auto;
   color: var(--text);
+  font-weight: 500;
+
+  strong {
+    color: var(--gold);
+  }
 }
 
-.holding {
-  .circle {
-    background: var(--red);
-  }
+.record {
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+}
 
-  .hero::after {
-    opacity: 1;
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+// While you hold, everything but the button gets out of the way.
+.holding {
+  body {
+    transition: none;
   }
 
   .hero-text,
   .site-header {
-    opacity: 0.15;
+    opacity: 0;
   }
 }
 
@@ -239,6 +353,12 @@ h1 {
     justify-items: center;
   }
 
+  .lead {
+    font-size: 1.125rem;
+    margin-block: 0.75rem 1rem;
+    text-wrap: balance;
+  }
+
   .hero-game {
     order: 1;
   }
@@ -248,14 +368,18 @@ h1 {
     order: 2;
   }
 
+  .hero-text > * {
+    transition: opacity 0.2s;
+  }
+
   .holding .hero-text > * {
-    opacity: 0.15;
+    opacity: 0;
   }
 }
 
 @media (min-width: 52rem) {
   .hero {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     align-items: center;
     gap: 3rem;
     min-height: min(80vh, 46rem);
@@ -266,8 +390,12 @@ h1 {
     text-align: center;
   }
 
-  .circle {
-    width: min(36vw, 60vh, 27rem);
+  .hero .game {
+    width: min(36vw, 55vh, 26rem);
+  }
+
+  .hero .rays {
+    width: 170vw;
   }
 
   .lead {
@@ -281,7 +409,6 @@ h1 {
 .ranking,
 .faq {
   padding-block: 4rem;
-  border-top: 1px solid var(--line);
 }
 
 .how ol {
@@ -296,19 +423,31 @@ h1 {
   }
 }
 
-.dot {
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  width: 7rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--blue);
-  font-size: 1.6rem;
-  font-variant-numeric: tabular-nums;
+  height: 15rem;
   margin-bottom: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--night);
 
-  &.held {
-    background: var(--red);
+  .game {
+    width: 10rem;
+    min-width: 0;
+  }
+
+  .rays {
+    top: 58%;
+    width: 60rem;
+    mask: none;
+  }
+
+  // What the app looks like after half a minute.
+  li:nth-child(2) > & {
+    background: #9a1f78;
   }
 }
 
@@ -332,15 +471,67 @@ h1 {
 
   figure {
     margin: 0 auto;
-    width: min(100%, 21rem);
+    width: min(100%, 26rem);
   }
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 2.7rem 2.7rem 0 0;
-    border-bottom: 1px solid var(--line);
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding: 0.4rem 1.1rem 0.4rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--night);
+    font-weight: 700;
+
+    &:first-child {
+      min-height: 5.25rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 1.4rem;
+    }
+
+    &.you {
+      background: var(--red);
+    }
+  }
+
+  .name {
+    flex: 1;
+  }
+
+  .rank {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .crown {
+    width: 2.5rem;
+  }
+
+  li:nth-child(2) .rank,
+  li:nth-child(3) .rank {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-inline: 0.25rem;
+    border-radius: 50%;
+    background: var(--silver);
+    color: var(--ink);
+  }
+
+  li:nth-child(3) .rank {
+    background: var(--bronze);
   }
 
   figcaption {
@@ -356,24 +547,30 @@ h1 {
 }
 
 details {
-  border-bottom: 1px solid var(--line);
+  margin-top: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--night);
 
   p {
-    padding-bottom: 1.25rem;
+    padding: 0 1.25rem 1.25rem;
     max-width: 40rem;
   }
 }
 
 summary {
-  padding-block: 1.1rem;
-  font-weight: 600;
+  padding: 1rem 1.25rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .closing {
   padding-block: 5rem;
   text-align: center;
-  border-top: 1px solid var(--line);
+
+  .crown {
+    width: 8rem;
+    margin-bottom: 1.5rem;
+  }
 
   .button {
     margin-top: 1.75rem;
@@ -406,7 +603,6 @@ summary {
   justify-content: space-between;
   gap: 1rem 2rem;
   padding-block: 2rem;
-  border-top: 1px solid var(--line);
   font-size: 0.95rem;
 
   nav {
