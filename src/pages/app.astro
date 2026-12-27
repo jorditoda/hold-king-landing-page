@@ -16,14 +16,10 @@ const { appStoreLink, googlePlayLink } = config;
     <StoreLinks lang="en" />
   </main>
   <script is:inline define:vars={{ appStoreLink, googlePlayLink }}>
-    // Phones go to their own store. Any other device goes to the home page.
-    const device = navigator.userAgent;
-    location.replace(
-      /iPad|iPhone|iPod/.test(device)
-        ? appStoreLink
-        : /Android/.test(device)
-          ? googlePlayLink
-          : "/",
-    );
+    // Computers get the home page, where they can choose a store.
+    const agent = navigator.userAgent;
+    if (/iPad|iPhone|iPod/.test(agent)) location.replace(appStoreLink);
+    else if (/Android/.test(agent)) location.replace(googlePlayLink);
+    else location.replace("/");
   </script>
 </Layout>
