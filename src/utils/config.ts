@@ -270,7 +270,7 @@ const templateConfig: TemplateConfig = {
     },
     content: `**Privacy Policy**
 
-This privacy policy applies to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as a free service. The Android version is supported by ads. The iPhone version has no ads. This service is intended for use "AS IS".
+This privacy policy applies to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as a free service. The Application is supported by ads. This service is intended for use "AS IS".
 
 **Information Collection and Use**
 
@@ -281,7 +281,7 @@ The Application collects information when you download and use it. This informat
 *   The time spent on the Application
 *   The operating system you use on your mobile device
 
-The Application does not ask for your device's location. The analytics service and, on Android, the ad service may work out an approximate location, such as your country or city, from your IP address.
+The Application does not ask for your device's location. The analytics and ad services may work out an approximate location, such as your country or city, from your IP address.
 
 **Your Name and Times in the Ranking**
 
@@ -295,13 +295,13 @@ For a better experience, while using the Application, the Service Provider may r
 
 **Third Party Access**
 
-Your name, your times and your player identifier are stored with Google Firebase. Data about how the Application is used is sent to Google Analytics for Firebase to help the Service Provider improve the Application. On Android, AdMob receives the data it needs to show ads. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.
+Your name, your times and your player identifier are stored with Google Firebase. Data about how the Application is used is sent to Google Analytics for Firebase to help the Service Provider improve the Application. AdMob receives the data it needs to show ads, such as your IP address and information about your device. On iPhone, the Application only requests non-personalized ads and does not ask for permission to track you. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.
 
 Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:
 
 *   [Google Analytics for Firebase, Firebase Authentication and Cloud Firestore](https://firebase.google.com/support/privacy)
 *   [Google Play Services](https://www.google.com/policies/privacy/) (Android only)
-*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en) (Android only)
+*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en)
 
 The Service Provider may disclose User Provided and Automatically Collected Information:
 
@@ -334,7 +334,7 @@ The Service Provider is concerned about safeguarding the confidentiality of your
 
 This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
 
-This privacy policy is effective as of 2026-12-24
+This privacy policy is effective as of 2026-12-27
 
 **Your Consent**
 
@@ -427,7 +427,7 @@ info@yapplic.com
     },
     content: `**Terms & Conditions**  
 
-These terms and conditions apply to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as a free service. The Android version is supported by ads. The iPhone version has no ads.
+These terms and conditions apply to the Hold King app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as a free service. The Application is supported by ads.
 
 Upon downloading or utilizing the Application, you are automatically agreeing to the following terms. It is strongly advised that you thoroughly read and understand these terms prior to using the Application. Unauthorized copying, modification of the Application, any part of the Application, or our trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted. All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.
 
@@ -438,7 +438,7 @@ The Application stores and processes personal data that you have provided to the
 Please note that the Application utilizes third-party services that have their own Terms and Conditions. Below are the links to the Terms and Conditions of the third-party service providers used by the Application:
 
 *   [Google Play Services](https://policies.google.com/terms) (Android only)
-*   [AdMob](https://developers.google.com/admob/terms) (Android only)
+*   [AdMob](https://developers.google.com/admob/terms)
 *   [Google Analytics for Firebase](https://www.google.com/analytics/terms/)
 
 Please be aware that the Service Provider does not assume responsibility for certain aspects. Some functions of the Application require an active internet connection, which can be Wi-Fi or provided by your mobile network provider. The Service Provider cannot be held responsible if the Application does not function at full capacity due to lack of access to Wi-Fi or if you have exhausted your data allowance.
@@ -455,7 +455,7 @@ The Service Provider may wish to update the application at some point. The appli
 
 The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review this page regularly for any changes. The Service Provider will notify you of any changes by posting the new Terms and Conditions on this page.
 
-These terms and conditions are effective as of 2026-12-24
+These terms and conditions are effective as of 2026-12-27
 
 **Contact Us**
 

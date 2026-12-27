@@ -106,13 +106,13 @@ export const home: Record<Locale, HomeCopy> = {
     duelText: [
       "A waiting room, a long trip, a bet over who pays for coffee. Put one phone or tablet in the middle and give everyone their own circle.",
       "When every circle is held, a three-second countdown starts the duel. Let go and you're out. The last one holding wins, and a rematch is one tap away.",
-      "Two to ten players, depending on how many fingers the screen can detect at once. Duels don't count for the ranking and, for now, they are only in the Android version.",
+      "Two to five players on iPhone, and up to ten on iPad and on Android, depending on how many fingers the screen can detect at once. Duels don't count for the ranking.",
     ],
     faqTitle: "Questions",
     faq: [
       {
         q: "Is Hold King free?",
-        a: "Yes, and there is nothing to buy inside the app. The Android version shows ads and the iPhone version doesn't.",
+        a: "Yes. It's free to download and play, and it shows ads. There is nothing to buy inside the app.",
       },
       {
         q: "How is my time measured?",
@@ -190,13 +190,13 @@ export const home: Record<Locale, HomeCopy> = {
     duelText: [
       "Una sala de espera, un viaje largo, una apuesta a ver quién paga el café. Poned un móvil o una tableta en medio y que cada uno tenga su círculo.",
       "Cuando todos lo mantenéis pulsado, una cuenta atrás de tres segundos da la salida. Quien suelta queda fuera. Gana el último que aguanta, y la revancha está a un toque.",
-      "De dos a diez jugadores, según cuántos dedos detecte la pantalla a la vez. Los duelos no cuentan para el ranking y, de momento, solo están en la versión de Android.",
+      "De dos a cinco jugadores en iPhone, y hasta diez en iPad y en Android, según cuántos dedos detecte la pantalla a la vez. Los duelos no cuentan para el ranking.",
     ],
     faqTitle: "Preguntas",
     faq: [
       {
         q: "¿Hold King es gratis?",
-        a: "Sí, y no hay nada que comprar dentro de la app. La versión de Android muestra anuncios y la de iPhone no.",
+        a: "Sí. Descargarlo y jugar es gratis, y muestra anuncios. No hay nada que comprar dentro de la app.",
       },
       {
         q: "¿Cómo se mide mi tiempo?",
@@ -274,13 +274,13 @@ export const home: Record<Locale, HomeCopy> = {
     duelText: [
       "Una sala d'espera, un viatge llarg, una juguesca a veure qui paga el cafè. Poseu un mòbil o una tauleta al mig i que cadascú tingui el seu cercle.",
       "Quan tots el manteniu premut, un compte enrere de tres segons dona la sortida. Qui deixa anar queda fora. Guanya l'últim que aguanta, i la revenja és a un toc.",
-      "De dos a deu jugadors, segons quants dits detecti la pantalla alhora. Els duels no compten per al rànquing i, de moment, només són a la versió d'Android.",
+      "De dos a cinc jugadors a l'iPhone, i fins a deu a l'iPad i a Android, segons quants dits detecti la pantalla alhora. Els duels no compten per al rànquing.",
     ],
     faqTitle: "Preguntes",
     faq: [
       {
         q: "Hold King és gratuït?",
-        a: "Sí, i no hi ha res per comprar dins de l'app. La versió d'Android mostra anuncis i la d'iPhone no.",
+        a: "Sí. Descarregar-lo i jugar-hi és gratuït, i mostra anuncis. No hi ha res per comprar dins de l'app.",
       },
       {
         q: "Com es mesura el meu temps?",
