@@ -1,21 +1,25 @@
 ---
 import Layout from "Layout.astro";
+import StoreLinks from "@components/StoreLinks.astro";
 import config from "utils/config";
 
-const playLink = config.googlePlayLink;
+const { appStoreLink, googlePlayLink } = config;
 ---
 
 <Layout
-  title="Hold King on Google Play"
-  description="Opens Hold King on Google Play."
+  title="Get Hold King"
+  description="Opens Hold King in the App Store or on Google Play."
   noindex
 >
   <main class="redirect">
-    <p>Opening Google Play…</p>
-    <a class="button" href={playLink}>Get it on Google Play</a>
+    <p>Opening the store…</p>
+    <StoreLinks lang="en" />
   </main>
-  <script is:inline define:vars={{ playLink }}>
-    // There is no iPhone version, so those visitors go to the home page.
-    location.replace(/iPad|iPhone|iPod/.test(navigator.userAgent) ? "/" : playLink);
+  <script is:inline define:vars={{ appStoreLink, googlePlayLink }}>
+    // Computers get the home page, where they can choose a store.
+    const agent = navigator.userAgent;
+    if (/iPad|iPhone|iPod/.test(agent)) location.replace(appStoreLink);
+    else if (/Android/.test(agent)) location.replace(googlePlayLink);
+    else location.replace("/");
   </script>
 </Layout>

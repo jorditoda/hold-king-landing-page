@@ -19,7 +19,8 @@ export interface HomeCopy {
   ogAlt: string;
   headline: string;
   lead: string;
-  download: string;
+  downloadIos: string;
+  downloadAndroid: string;
   platform: string;
   circleLabel: string;
   circleHint: string;
@@ -56,14 +57,15 @@ export interface HomeCopy {
 // you hold, a timer in hundredths, a world ranking, and duels on one device.
 export const home: Record<Locale, HomeCopy> = {
   en: {
-    title: "Hold King: Don't Let Go | Finger hold challenge for Android",
+    title: "Hold King: Don't Let Go | Challenge for iPhone and Android",
     description:
-      "Hold your finger on the circle as long as you can and climb the world ranking. A free Android game with one rule: don't let go.",
+      "Hold your finger on the circle as long as you can and climb the world ranking. A free game for iPhone and Android with one rule: don't let go.",
     ogAlt: "Hold King: a red button with a gold crown and a timer at 47.12 seconds",
     headline: "How long can you hold?",
     lead: "Put your finger on the circle and don't let go. That's the whole game. Try it right here.",
-    download: "Get it on Google Play",
-    platform: "Free, for Android",
+    downloadIos: "Download on the App Store",
+    downloadAndroid: "Get it on Google Play",
+    platform: "Free, for iPhone and Android",
     circleLabel: "Press and hold to start the timer",
     circleHint: "Press and hold",
     taunts: [
@@ -104,13 +106,13 @@ export const home: Record<Locale, HomeCopy> = {
     duelText: [
       "A waiting room, a long trip, a bet over who pays for coffee. Put one phone or tablet in the middle and give everyone their own circle.",
       "When every circle is held, a three-second countdown starts the duel. Let go and you're out. The last one holding wins, and a rematch is one tap away.",
-      "Two to ten players, depending on how many fingers the screen can detect at once. Duels don't count for the ranking.",
+      "Two to ten players, depending on how many fingers the screen can detect at once. Duels don't count for the ranking and, for now, they are only in the Android version.",
     ],
     faqTitle: "Questions",
     faq: [
       {
         q: "Is Hold King free?",
-        a: "Yes. It's free to download and play, and it shows ads. There is nothing to buy inside the app.",
+        a: "Yes, and there is nothing to buy inside the app. The Android version shows ads and the iPhone version doesn't.",
       },
       {
         q: "How is my time measured?",
@@ -121,8 +123,8 @@ export const home: Record<Locale, HomeCopy> = {
         a: "No email and no password. You only choose the name that appears on the ranking.",
       },
       {
-        q: "Is it available for iPhone?",
-        a: "Not at the moment. Hold King is on Google Play for Android phones.",
+        q: "Which phones does it work on?",
+        a: "iPhones with iOS 15.6 or later, from the App Store, and Android phones, from Google Play. Everyone shares the same ranking.",
       },
       {
         q: "Does the time I set on this page count?",
@@ -139,14 +141,15 @@ export const home: Record<Locale, HomeCopy> = {
     moreApps: "More apps by Yapplic",
   },
   es: {
-    title: "Hold King: No sueltes el dedo | Juego de reto para Android",
+    title: "Hold King: No sueltes el dedo | Reto para iPhone y Android",
     description:
-      "Mantén el dedo en el círculo todo lo que puedas y sube al ranking mundial. Un juego gratis para Android con una sola regla: no lo sueltes.",
+      "Mantén el dedo en el círculo todo lo que puedas y sube al ranking mundial. Un juego gratis para iPhone y Android con una sola regla: no lo sueltes.",
     ogAlt: "Hold King: un botón rojo con una corona dorada y el cronómetro en 47.12 segundos",
     headline: "¿Cuánto aguantas sin soltar?",
     lead: "Pon el dedo en el círculo y no lo sueltes. Ese es todo el juego. Pruébalo aquí mismo.",
-    download: "Descargar en Google Play",
-    platform: "Gratis, para Android",
+    downloadIos: "Descargar en el App Store",
+    downloadAndroid: "Descargar en Google Play",
+    platform: "Gratis, para iPhone y Android",
     circleLabel: "Mantén pulsado para poner en marcha el cronómetro",
     circleHint: "Mantén pulsado",
     taunts: [
@@ -187,13 +190,13 @@ export const home: Record<Locale, HomeCopy> = {
     duelText: [
       "Una sala de espera, un viaje largo, una apuesta a ver quién paga el café. Poned un móvil o una tableta en medio y que cada uno tenga su círculo.",
       "Cuando todos lo mantenéis pulsado, una cuenta atrás de tres segundos da la salida. Quien suelta queda fuera. Gana el último que aguanta, y la revancha está a un toque.",
-      "De dos a diez jugadores, según cuántos dedos detecte la pantalla a la vez. Los duelos no cuentan para el ranking.",
+      "De dos a diez jugadores, según cuántos dedos detecte la pantalla a la vez. Los duelos no cuentan para el ranking y, de momento, solo están en la versión de Android.",
     ],
     faqTitle: "Preguntas",
     faq: [
       {
         q: "¿Hold King es gratis?",
-        a: "Sí. Descargarlo y jugar es gratis, y muestra anuncios. No hay nada que comprar dentro de la app.",
+        a: "Sí, y no hay nada que comprar dentro de la app. La versión de Android muestra anuncios y la de iPhone no.",
       },
       {
         q: "¿Cómo se mide mi tiempo?",
@@ -204,8 +207,8 @@ export const home: Record<Locale, HomeCopy> = {
         a: "Ni correo ni contraseña. Solo eliges el nombre que aparece en el ranking.",
       },
       {
-        q: "¿Está disponible para iPhone?",
-        a: "De momento no. Hold King está en Google Play para móviles Android.",
+        q: "¿En qué móviles funciona?",
+        a: "En iPhone con iOS 15.6 o posterior, desde el App Store, y en móviles Android, desde Google Play. El ranking es el mismo para todos.",
       },
       {
         q: "¿Cuenta el tiempo que haga en esta página?",
@@ -222,14 +225,15 @@ export const home: Record<Locale, HomeCopy> = {
     moreApps: "Más apps de Yapplic",
   },
   ca: {
-    title: "Hold King: No deixis anar | Joc de repte per a Android",
+    title: "Hold King: No deixis anar | Repte per a iPhone i Android",
     description:
-      "Mantén el dit al cercle tant com puguis i puja al rànquing mundial. Un joc gratuït per a Android amb una sola regla: no deixis anar.",
+      "Mantén el dit al cercle tant com puguis i puja al rànquing mundial. Un joc gratuït per a iPhone i Android amb una sola regla: no deixis anar.",
     ogAlt: "Hold King: un botó vermell amb una corona daurada i el cronòmetre a 47.12 segons",
     headline: "Quant aguantes sense deixar anar?",
     lead: "Posa el dit al cercle i no el deixis anar. Això és tot el joc. Prova-ho aquí mateix.",
-    download: "Descarrega'l a Google Play",
-    platform: "Gratuït, per a Android",
+    downloadIos: "Descarrega'l a l'App Store",
+    downloadAndroid: "Descarrega'l a Google Play",
+    platform: "Gratuït, per a iPhone i Android",
     circleLabel: "Mantén premut per engegar el cronòmetre",
     circleHint: "Mantén premut",
     taunts: [
@@ -270,13 +274,13 @@ export const home: Record<Locale, HomeCopy> = {
     duelText: [
       "Una sala d'espera, un viatge llarg, una juguesca a veure qui paga el cafè. Poseu un mòbil o una tauleta al mig i que cadascú tingui el seu cercle.",
       "Quan tots el manteniu premut, un compte enrere de tres segons dona la sortida. Qui deixa anar queda fora. Guanya l'últim que aguanta, i la revenja és a un toc.",
-      "De dos a deu jugadors, segons quants dits detecti la pantalla alhora. Els duels no compten per al rànquing.",
+      "De dos a deu jugadors, segons quants dits detecti la pantalla alhora. Els duels no compten per al rànquing i, de moment, només són a la versió d'Android.",
     ],
     faqTitle: "Preguntes",
     faq: [
       {
         q: "Hold King és gratuït?",
-        a: "Sí. Descarregar-lo i jugar-hi és gratuït, i mostra anuncis. No hi ha res per comprar dins de l'app.",
+        a: "Sí, i no hi ha res per comprar dins de l'app. La versió d'Android mostra anuncis i la d'iPhone no.",
       },
       {
         q: "Com es mesura el meu temps?",
@@ -287,8 +291,8 @@ export const home: Record<Locale, HomeCopy> = {
         a: "Ni correu ni contrasenya. Només tries el nom que surt al rànquing.",
       },
       {
-        q: "Està disponible per a iPhone?",
-        a: "De moment no. Hold King és a Google Play per a mòbils Android.",
+        q: "En quins mòbils funciona?",
+        a: "En iPhone amb iOS 15.6 o posterior, des de l'App Store, i en mòbils Android, des de Google Play. El rànquing és el mateix per a tothom.",
       },
       {
         q: "Compta el temps que faci en aquesta pàgina?",
